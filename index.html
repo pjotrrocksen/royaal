@@ -59,6 +59,9 @@ h1 span{display:block;color:var(--mute);font-size:.36em;font-weight:600;margin-t
 .res .moreIn{display:grid;gap:8px}
 .reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
 .rcard .lbl{color:var(--mute);font-size:13px}
+.ntip{margin:12px 0 0;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;background:var(--gold);color:#1a1405;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:500;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.ntag{font:700 16px Inter,sans-serif;white-space:nowrap}
+.ntag::after{content:":"}
 .tip{margin:8px 0 0;color:var(--mute);font-size:15px}
 .tip b{color:var(--gold);font-weight:600}
 .ladder h2{font-size:26px;font-weight:700}
@@ -179,7 +182,7 @@ function view(){
   const scorerTxt=m=>{const l=S.players.filter(p=>+m.goals?.[p.id]).map(p=>m.goals[p.id]>1?p.name+' '+m.goals[p.id]+'×':p.name);if(+m.og)l.push(m.og>1?'eigen goal '+m.og+'×':'eigen goal');return l.join(', ')};
   const matchCard=(m,lbl)=>`<div class="card mcard"><div class="lbl">${lbl}${m.date?' · '+esc(fdate(m.date)):''}${m.time?' · '+esc(m.time):''}${m.home?' · '+esc(m.home):''}${m.loc?' · '+esc(m.loc):''}</div>
    <div class="mline"><span class="team">Royaal</span>${played(m)?`<span class="score ${res(m)}">${m.us}-${m.them}</span>`:'<span class="score G">vs</span>'}<span class="team">${esc(m.opp)}</span></div>
-   ${played(m)?kingLine(m):''}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${m.tip?`<p class="tip"><b>Voor de volgende keer:</b> ${esc(m.tip)}</p>`:''}</div>`;
+   ${played(m)?kingLine(m):''}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</div>`;
   const ts=S.players.map(p=>({n:p.name,g:goals(p)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n));
   const top=Math.max(1,...ts.map(x=>x.g),og);
   const squad=S.players.slice().sort((a,b)=>['Keeper','Verdediger','Aanvaller'].indexOf(a.pos)-['Keeper','Verdediger','Aanvaller'].indexOf(b.pos)||(num(a.nr)??99)-(num(b.nr)??99));
@@ -209,7 +212,7 @@ function view(){
  <h2>Wedstrijden</h2><p class="lead">Verslagen van de gespeelde wedstrijden, nieuwste bovenaan.</p>
  <div class="reports">${reps.length?fold(reps,m=>`<article class="card rcard"><div class="lbl">${esc([fdate(m.date),m.home,m.loc].filter(Boolean).join(' · ')||'Competitie')}</div>
   <div class="mline"><span class="team">Royaal</span><span class="score ${res(m)}">${m.us}-${m.them}</span><span class="team">${esc(m.opp)}</span></div>
-  ${kingLine(m)}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${scorerTxt(m)?`<p class="tip"><b>Doelpunten:</b> ${esc(scorerTxt(m))}</p>`:''}${presTxt(m)?`<p class="tip"><b>Aanwezig (${m.present.length}):</b> ${esc(presTxt(m))}</p>`:''}${m.tip?`<p class="tip"><b>Voor de volgende keer:</b> ${esc(m.tip)}</p>`:''}</article>`,'verslagen'):'<p class="empty">Nog geen verslagen.</p>'}</div>
+  ${kingLine(m)}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${scorerTxt(m)?`<p class="tip"><b>Doelpunten:</b> ${esc(scorerTxt(m))}</p>`:''}${presTxt(m)?`<p class="tip"><b>Aanwezig (${m.present.length}):</b> ${esc(presTxt(m))}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</article>`,'verslagen'):'<p class="empty">Nog geen verslagen.</p>'}</div>
 </div></section>
 
 <section class="band" id="uitslagen" style="background:var(--bg2)"><div class="wrap two">
