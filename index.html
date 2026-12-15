@@ -192,7 +192,7 @@ function view(){
   const top=Math.max(1,...ts.map(x=>x.g),og);
   const squad=S.players.slice().sort((a,b)=>['Keeper','Verdediger','Aanvaller'].indexOf(a.pos)-['Keeper','Verdediger','Aanvaller'].indexOf(b.pos)||(num(a.nr)??99)-(num(b.nr)??99));
   document.getElementById('root').innerHTML=`
-<header><div class="bar"><a class="brand" href="#top"><img src="${LOGO}" alt="">Royaal</a>
+<header><div class="bar"><a class="brand" href="#top"><img src="${LOGO}" alt="">Royaal Zaalvoetbal</a>
 <nav><a href="#programma">Programma</a><a href="#wedstrijden">Wedstrijden</a><a href="#uitslagen">Uitslagen</a><a href="#topscorers">Topscorers</a><a href="#waslijst">Waslijst</a><a href="#selectie">Selectie</a><a href="#stand">Stand</a></nav></div></header>
 <main id="top">
 <div class="band"><div class="wrap hero">
