@@ -253,7 +253,7 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
  <div><h2>Opkomst</h2><p class="lead">Hier wil je bijzijn. Al is het maar voor de 3e helft.</p>
   <div class="res">${S.players.map(p=>({n:p.name,a:apps(p)})).sort((a,b)=>b.a-a.a||a.n.localeCompare(b.n)).map((x,i,l)=>`<div class="tsr opk"><span class="rk">${i&&l[i-1].a===x.a?'':i+1}</span><span class="nm">${esc(x.n)}</span><div class="trk"><div class="fill" style="width:${totalM?Math.max(x.a?2:0,x.a/totalM*100):0}%"></div></div><span class="v">${x.a}/${totalM}</span></div>`).join('')}</div>
  </div>
- <div id="waslijst"><h2>Waslijst</h2><p class="lead">Daar zit een luchtje aan. Een keertje droge kleren is ook wel lekker voetballen.</p>
+ <div id="waslijst"><h2>Waslijst</h2><p class="lead">Daar zit (g)een luchtje aan.</p>
   <div class="res">${(()=>{const wl=S.players.map(p=>({n:p.name,w:+p.wash||0})).sort((a,b)=>b.w-a.w||a.n.localeCompare(b.n));const mw=Math.max(1,...wl.map(x=>x.w));return wl.map((x,i,l)=>`<div class="tsr opk"><span class="rk">${i&&l[i-1].w===x.w?'':i+1}</span><span class="nm">${esc(x.n)}</span><div class="trk"><div class="fill" style="width:${x.w?Math.max(2,x.w/mw*100):0}%"></div></div><span class="v">${x.w}×</span></div>`).join('')})()}</div>
  </div>
 </div></section>
