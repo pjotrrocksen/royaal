@@ -184,7 +184,7 @@ function view(){
   const done=S.matches.map((m,i)=>[m,i]).filter(([m])=>played(m)).sort((a,b)=>(b[0].date||'9999').localeCompare(a[0].date||'9999')||b[1]-a[1]).map(x=>x[0]);
   const prog=S.matches.filter(m=>!played(m)).sort((a,b)=>((a.date||'z')+(a.time||'')).localeCompare((b.date||'z')+(b.time||'')));
   const reps=done.filter(m=>m.report||m.tip);
-  const fold=(list,fn,word)=>list.slice(0,3).map(fn).join('')+(list.length>3?`<details class="more"><summary>Oudere ${word} (${list.length-3})</summary><div class="moreIn">${list.slice(3).map(fn).join('')}</div></details>`:'');
+  const fold=(list,fn,word,n=3)=>list.slice(0,n).map(fn).join('')+(list.length>n?`<details class="more"><summary>Oudere ${word} (${list.length-n})</summary><div class="moreIn">${list.slice(n).map(fn).join('')}</div></details>`:'');
   const next=prog[0];
   const meta=m=>[m.date?new Date(m.date+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):'',m.time,m.home,m.loc].filter(Boolean).join(' · ');
   const pv=m=>{const i=stand.findIndex(r=>r.team.toLowerCase()===String(m.opp||'').toLowerCase());const r=stand[i];const facts=r?`<div class="pvf"><div class="pvn"><small>Tegenstander</small><b>${esc(m.opp)}</b></div><div><small>Ranglijst</small><b>${i+1}e</b></div><div><small>Goals</small><b>${r.f}</b></div><div><small>Tegen</small><b>${r.a}</b></div></div>`:'';return facts||m.preview?`<div class="pv"><div class="pvh">Voorbeschouwing</div><div class="lbl">${esc(meta(m))}</div><div class="mline"><span class="team">${m.home==='Uit'?esc(m.opp):'Royaal'}</span><span class="score G">vs</span><span class="team">${m.home==='Uit'?'Royaal':esc(m.opp)}</span></div>${facts}${m.preview?`<p class="rep">${esc(m.preview)}</p>`:''}</div>`:''};
@@ -236,7 +236,7 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
  <h2>Wedstrijden</h2><p class="lead">Verslagen van de gespeelde wedstrijden, nieuwste bovenaan.</p>
  <div class="reports">${reps.length?fold(reps,m=>`<article class="card rcard"><div class="lbl">${esc([fdate(m.date),m.home,m.loc].filter(Boolean).join(' · ')||'Competitie')}</div>
   <div class="mline"><span class="team">Royaal</span><span class="score ${res(m)}">${m.us}-${m.them}</span><span class="team">${esc(m.opp)}</span></div>
-  ${kingLine(m)}${csLine(m)}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${scorerTxt(m)?`<p class="tip"><b>Doelpunten:</b> ${esc(scorerTxt(m))}</p>`:''}${presTxt(m)?`<p class="tip"><b>Aanwezig (${m.present.length}):</b> ${esc(presTxt(m))}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</article>`,'verslagen'):'<p class="empty">Nog geen verslagen.</p>'}</div>
+  ${kingLine(m)}${csLine(m)}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${scorerTxt(m)?`<p class="tip"><b>Doelpunten:</b> ${esc(scorerTxt(m))}</p>`:''}${presTxt(m)?`<p class="tip"><b>Aanwezig (${m.present.length}):</b> ${esc(presTxt(m))}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</article>`,'verslagen',2):'<p class="empty">Nog geen verslagen.</p>'}</div>
 </div></section>
 
 <section class="band" id="uitslagen" style="background:var(--bg2)"><div class="wrap two">
