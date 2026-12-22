@@ -46,6 +46,10 @@ h1 span{display:block;color:var(--mute);font-size:.36em;font-weight:600;margin-t
 .pg .d{color:var(--mute);font-size:14px}
 @media(max-width:600px){.pg{grid-template-columns:48px minmax(0,1fr)}.pg .cap{grid-column:2;justify-self:start}}
 .rep{margin:0}
+.duoband{padding-top:0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);align-items:stretch}
+.duo .mcard{margin-top:0}
+.pvcard .pv{border:0;padding:0;margin:0}
 .pv{margin-top:4px;border-top:1px solid #3a3122;padding-top:12px}
 .pvh{font:700 22px "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:8px}
 .pvf{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -196,7 +200,7 @@ function view(){
   const scorerTxt=m=>{const l=S.players.filter(p=>+m.goals?.[p.id]).map(p=>m.goals[p.id]>1?p.name+' '+m.goals[p.id]+'×':p.name);if(+m.og)l.push(m.og>1?'eigen goal '+m.og+'×':'eigen goal');return l.join(', ')};
   const matchCard=(m,lbl)=>`<div class="card mcard"><div class="lbl">${lbl}${m.date?' · '+esc(fdate(m.date)):''}${m.time?' · '+esc(m.time):''}${m.home?' · '+esc(m.home):''}${m.loc?' · '+esc(m.loc):''}</div>
    <div class="mline"><span class="team">Royaal</span>${played(m)?`<span class="score ${res(m)}">${m.us}-${m.them}</span>`:'<span class="score G">vs</span>'}<span class="team">${esc(m.opp)}</span></div>
-   ${played(m)?kingLine(m)+csLine(m):pv(m)}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</div>`;
+   ${played(m)?kingLine(m)+csLine(m):''}${m.report?`<p class="rep">${esc(m.report)}</p>`:''}${m.tip?`<p class="ntip"><span class="ntag">Voor de volgende keer</span><span>${esc(m.tip)}</span></p>`:''}</div>`;
   const ts=S.players.map(p=>({n:p.name,g:goals(p)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n));
   const top=Math.max(1,...ts.map(x=>x.g),og);
   const squad=S.players.slice().sort((a,b)=>['Keeper','Verdediger','Aanvaller'].indexOf(a.pos)-['Keeper','Verdediger','Aanvaller'].indexOf(b.pos)||(num(a.nr)??99)-(num(b.nr)??99));
@@ -208,12 +212,14 @@ function view(){
  <div><h1>Royaal<span>Seizoen 26 - 27 · ${esc(S.league)}</span></h1>
   <p class="tag">Uitslagen, statistieken en kleedkamerverhalen. <span>Wel gecensureerd.</span></p>
   <div class="figs">${figs.map(f=>`<div class="fg"><div class="num">${esc(f[0])}</div><small>${esc(f[1])}</small></div>`).join('')}</div>
-  ${next?matchCard(next,'Volgende wedstrijd'):''}${done[0]?matchCard(done[0],'Laatste wedstrijd'):''}
+  ${next?matchCard(next,'Volgende wedstrijd'):''}
  </div>
  <div class="card ladder"><h2>${us?`Royaal staat ${ri+1}e met ${pts(us)} punten`:'Stand'}</h2><p>${esc(S.league)} · punten per team</p>
   <div class="lad">${stand.map((r,i)=>`<div class="lr${isUs(r.team)?' us':''}"><span class="rk">${i+1}</span><div><div class="tn">${esc(r.team)}</div><div class="trk"><div class="fill" style="width:${Math.max(2,pts(r)/maxP*100)}%"></div></div></div><span class="v">${pts(r)}</span></div>`).join('')}</div>
  </div>
 </div></div>
+
+${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next)?`<div class="card mcard pvcard">${pv(next)}</div>`:''}${done[0]?matchCard(done[0],'Laatste wedstrijd'):''}</div></div>`:''}
 
 <section class="band" id="programma" style="background:var(--bg2)"><div class="wrap">
  <h2>Programma</h2><p class="lead">De komende wedstrijden van Royaal.</p>
