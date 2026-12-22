@@ -242,14 +242,19 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
  <div id="topscorers"><h2>Topscorers</h2><p class="lead">De misprikkers van seizoen 26-27. Diversiteit is key.</p>
   <div class="res">${ts.map((x,i)=>`<div class="tsr"><span class="rk">${i+1}</span><span class="nm">${esc(x.n)}</span><div class="trk"><div class="fill" style="width:${x.g/top*100}%"></div></div><span class="v num" style="font-size:22px;text-align:right">${x.g}</span></div>`).join('')}
   ${og?`<div class="tsr og"><span></span><span class="nm">Eigen goal</span><div class="trk"><div class="fill" style="width:${og/top*100}%"></div></div><span class="v num" style="font-size:22px;text-align:right">${og}</span></div>`:''}</div>
-  <h2 id="opkomst" style="margin-top:36px">Opkomst</h2><p class="lead">Hier wil je bijzijn. Al is het maar voor de 3e helft.</p>
+ </div>
+</div></section>
+
+<section class="band" id="opkomst"><div class="wrap two">
+ <div><h2>Opkomst</h2><p class="lead">Hier wil je bijzijn. Al is het maar voor de 3e helft.</p>
   <div class="res">${S.players.map(p=>({n:p.name,a:apps(p)})).sort((a,b)=>b.a-a.a||a.n.localeCompare(b.n)).map((x,i,l)=>`<div class="tsr opk"><span class="rk">${i&&l[i-1].a===x.a?'':i+1}</span><span class="nm">${esc(x.n)}</span><div class="trk"><div class="fill" style="width:${totalM?Math.max(x.a?2:0,x.a/totalM*100):0}%"></div></div><span class="v">${x.a}/${totalM}</span></div>`).join('')}</div>
-  <h2 id="waslijst" style="margin-top:36px">Waslijst</h2><p class="lead">Daar zit een luchtje aan. Een keertje droge kleren is ook wel lekker voetballen.</p>
+ </div>
+ <div id="waslijst"><h2>Waslijst</h2><p class="lead">Daar zit een luchtje aan. Een keertje droge kleren is ook wel lekker voetballen.</p>
   <div class="res">${(()=>{const wl=S.players.map(p=>({n:p.name,w:+p.wash||0})).sort((a,b)=>b.w-a.w||a.n.localeCompare(b.n));const mw=Math.max(1,...wl.map(x=>x.w));return wl.map((x,i,l)=>`<div class="tsr opk"><span class="rk">${i&&l[i-1].w===x.w?'':i+1}</span><span class="nm">${esc(x.n)}</span><div class="trk"><div class="fill" style="width:${x.w?Math.max(2,x.w/mw*100):0}%"></div></div><span class="v">${x.w}×</span></div>`).join('')})()}</div>
  </div>
 </div></section>
 
-<section class="band" id="selectie"><div class="wrap">
+<section class="band" id="selectie" style="background:var(--bg2)"><div class="wrap">
  <h2>Selectie</h2><p class="lead">${S.players.length} spelers en een generaal langs de lijn.</p>
  <div class="squad">${squad.map(p=>`<div class="card pc"><div class="mono">${esc(num(p.nr)!=null?p.nr:(p.name||'?')[0])}</div>
   <div class="pn">${esc(p.name)}${p.cap?'<span class="cap">Captain</span>':''}${kings(p)?`<span class="kc" title="Koning van de wedstrijd">${CROWN}${kings(p)>1?kings(p)+'×':''}</span>`:''}</div><div class="nick">${esc(p.nick)}</div>
@@ -258,7 +263,7 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
  </div>
 </div></section>
 
-<section class="band" id="stand" style="background:var(--bg2)"><div class="wrap">
+<section class="band" id="stand"><div class="wrap">
  <h2>Stand ${esc(S.league)}</h2><p class="lead">Gespeeld, winst, gelijk, verlies, punten en doelpunten.</p>
  <div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>Ptn</th><th>Dp</th></tr></thead><tbody>
  ${stand.map((r,i)=>`<tr${isUs(r.team)?' class="us"':''}><td>${i+1}</td><td>${esc(r.team)}</td><td>${r.w+r.g+r.v}</td><td>${r.w}</td><td>${r.g}</td><td>${r.v}</td><td>${pts(r)}</td><td>${r.f}:${r.a}</td></tr>`).join('')}
