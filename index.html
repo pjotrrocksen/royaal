@@ -265,7 +265,7 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
 </div></section>
 
 <section class="band" id="stand"><div class="wrap">
- <h2>Stand ${esc(S.league)}</h2><p class="lead">Gespeeld, winst, gelijk, verlies, punten en doelpunten.</p>
+ <h2>Stand ${esc(S.league)}</h2><p class="lead">Tja, statistieken liegen niet. We zullen het ermee moeten doen.${us?` Netjes in de top ${ri+1}.`:''}</p>
  <div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>Ptn</th><th>Dp</th></tr></thead><tbody>
  ${stand.map((r,i)=>`<tr${isUs(r.team)?' class="us"':''}><td>${i+1}</td><td>${esc(r.team)}</td><td>${r.w+r.g+r.v}</td><td>${r.w}</td><td>${r.g}</td><td>${r.v}</td><td>${pts(r)}</td><td>${r.f}:${r.a}</td></tr>`).join('')}
  </tbody></table></div>
