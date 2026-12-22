@@ -227,9 +227,9 @@ ${next||done[0]?`<div class="band duoband"><div class="wrap duo">${next&&pv(next
 
 <section class="band" id="programma" style="background:var(--bg2)"><div class="wrap">
  <h2>Programma</h2><p class="lead">De komende wedstrijden van Royaal.</p>
- <div class="prog">${prog.length?prog.map((m,i)=>`<div class="card pg${i?'':' first'}"><div class="pd"><span class="day">${esc(m.date?new Date(m.date+'T12:00').getDate():'?')}</span><span>${esc(m.date?new Date(m.date+'T12:00').toLocaleDateString('nl-NL',{month:'short'}):'')}</span></div>
+ <div class="prog">${prog.length?(pgc=>prog.slice(0,3).map(pgc).join('')+(prog.length>3?`<details class="more"><summary>Meer wedstrijden (${prog.length-3})</summary><div class="moreIn">${prog.slice(3).map((m,i)=>pgc(m,i+3)).join('')}</div></details>`:''))((m,i)=>`<div class="card pg${i?'':' first'}"><div class="pd"><span class="day">${esc(m.date?new Date(m.date+'T12:00').getDate():'?')}</span><span>${esc(m.date?new Date(m.date+'T12:00').toLocaleDateString('nl-NL',{month:'short'}):'')}</span></div>
   <div><div class="opp">${m.home==='Uit'?esc(m.opp)+' – Royaal':'Royaal – '+esc(m.opp)}</div><div class="d">${esc([m.date?new Date(m.date+'T12:00').toLocaleDateString('nl-NL',{weekday:'long'}):'',m.time,m.home,m.loc].filter(Boolean).join(' · '))}</div></div>
-  ${i?'':'<span class="cap">Eerstvolgend</span>'}</div>`).join(''):'<p class="empty">Nog geen wedstrijden gepland.</p>'}</div>
+  ${i?'':'<span class="cap">Eerstvolgend</span>'}</div>`):'<p class="empty">Nog geen wedstrijden gepland.</p>'}</div>
 </div></section>
 
 <section class="band" id="wedstrijden"><div class="wrap">
